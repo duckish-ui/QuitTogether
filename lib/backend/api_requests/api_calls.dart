@@ -19,7 +19,7 @@ class GetNewsCall {
       callType: ApiCallType.GET,
       headers: {
         'x-rapidapi-host': 'google-news13.p.rapidapi.com',
-        'x-rapidapi-key': '30a0d44737mshb161dcfd82c9b09p1fd818jsn88d25b6ae0c5',
+        'x-rapidapi-key': const String.fromEnvironment('RAPIDAPI_KEY'),
       },
       params: {},
       returnBody: true,

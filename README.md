@@ -41,7 +41,9 @@ Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable
 
 ```bash
 flutter pub get
-flutter run
+flutter run --dart-define=GEMINI_API_KEY=your_gemini_key --dart-define=RAPIDAPI_KEY=your_rapidapi_key
 ```
 
-To use your own backend, create a Firebase project and replace the config in `lib/backend/firebase/firebase_config.dart`, `android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist`. Add your own Gemini and RapidAPI keys as well.
+The Gemini and RapidAPI keys are passed in at build time, so they never live in the code. Without them the app still runs, but QuitBot and the news feed won't load.
+
+To use your own backend, create a Firebase project and replace the config in `lib/backend/firebase/firebase_config.dart`, `android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist`.

@@ -5,7 +5,8 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import '/flutter_flow/flutter_flow_util.dart';
 
-const _kGeminiApiKey = 'AIzaSyBOtGnE6b-9a3fmvU-IPamP2DOSm3MOecs';
+// Pass the key at build time: flutter run --dart-define=GEMINI_API_KEY=your_key
+const _kGeminiApiKey = String.fromEnvironment('GEMINI_API_KEY');
 
 Future<String?> geminiGenerateText(
   BuildContext context,
