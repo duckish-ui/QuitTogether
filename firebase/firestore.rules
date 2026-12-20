@@ -1,6 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function userRef() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
     match /users/{document} {
       allow create: if request.auth.uid == document;
       allow read: if request.auth.uid == document;
@@ -22,39 +26,26 @@ service cloud.firestore {
       allow delete: if false;
     }
 
-    match /transactions/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /transactionCategories/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
+    // Goals. The collection names come from the finance template this app
+    // started as: `budgets` holds goals, `budgetList` holds one index doc per
+    // user. Owner-only, so users can read and delete their own goals (and
+    // their account) and no one else's.
     match /budgets/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
-    }
-
-    match /userList/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.userBudgets == userRef();
+      allow read, delete: if request.auth != null
+        && resource.data.userBudgets == userRef();
+      allow update: if false;
     }
 
     match /budgetList/{document} {
-      allow create: if true;
-      allow read: if true;
-      allow write: if false;
-      allow delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.budgetUser == userRef();
+      allow read, delete: if request.auth != null
+        && resource.data.budgetUser == userRef();
+      allow update: if request.auth != null
+        && resource.data.budgetUser == userRef()
+        && request.resource.data.budgetUser == userRef();
     }
   }
 }
