@@ -1,3 +1,4 @@
+import '/account/delete_account.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -558,11 +559,108 @@ class _MYProfilePageWidgetState extends State<MYProfilePageWidget> {
                       ),
                     ),
                   ),
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 32.0, 0.0, 24.0),
+                  child: TextButton.icon(
+                    onPressed: _confirmAndDeleteAccount,
+                    icon: Icon(
+                      Icons.delete_forever_outlined,
+                      color: FlutterFlowTheme.of(context).error,
+                    ),
+                    label: Text(
+                      'Delete my account',
+                      style: FlutterFlowTheme.of(context).bodyMedium.override(
+                            fontFamily: 'Lexend',
+                            color: FlutterFlowTheme.of(context).error,
+                            letterSpacing: 0.0,
+                          ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
         );
       },
     );
+  }
+
+  /// Required by Google Play and the App Store: users must be able to delete
+  /// their account from inside the app.
+  Future<void> _confirmAndDeleteAccount() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Delete your account?'),
+        content: Text(
+          'This permanently deletes your check-ins, goals, profile and '
+          'account. It can\'t be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: TextButton.styleFrom(
+              foregroundColor: FlutterFlowTheme.of(dialogContext).error,
+            ),
+            child: Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
+    // Block the screen while deleting so the user can't navigate mid-way.
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => Center(child: CircularProgressIndicator()),
+    );
+    final result = await deleteCurrentAccount();
+    if (!mounted) return;
+    Navigator.of(context, rootNavigator: true).pop();
+
+    switch (result) {
+      case DeleteAccountResult.deleted:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Your account has been deleted.')),
+        );
+        GoRouter.of(context).prepareAuthEvent();
+        await authManager.signOut();
+        GoRouter.of(context).clearRedirectLocation();
+        if (mounted) context.goNamedAuth('loginPage', context.mounted);
+      case DeleteAccountResult.needsRecentLogin:
+        await showDialog(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text('Please sign in again'),
+            content: Text(
+              'For your security, sign in again, then come back to Profile '
+              'and tap "Delete my account".',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: Text('Sign in again'),
+              ),
+            ],
+          ),
+        );
+        if (!mounted) return;
+        GoRouter.of(context).prepareAuthEvent();
+        await authManager.signOut();
+        GoRouter.of(context).clearRedirectLocation();
+        if (mounted) context.goNamedAuth('loginPage', context.mounted);
+      case DeleteAccountResult.failed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+                'Couldn\'t delete your account. Check your connection and try again.'),
+          ),
+        );
+    }
   }
 }

@@ -1,0 +1,61 @@
+note_id,note,label
+s01,"boss yelled at me in the standup, needed one so bad",stress
+s02,rent is due and i'm short again,stress
+s03,"fight with my mom on the phone, hands shaking",stress
+s04,finals week and I haven't slept,stress
+s05,anxious about the doctor appointment tomorrow,stress
+s06,traffic was insane and I was already late,stress
+s07,got a rejection email from the job I wanted,stress
+s08,"too many deadlines, everything at once",stress
+s09,everyone at the party went outside to smoke,social
+s10,my cousin offered me one at the bbq,social
+s11,hanging out with my old crew from work,social
+s12,"friend vapes in the car, smelled it the whole ride",social
+s13,"wedding reception, people kept stepping out together",social
+s14,roommate lit up on the balcony,social
+s15,"group chat planned a hangout at the usual spot",social
+s16,felt left out when they all went for a smoke break,social
+s17,"two beers in at the game, craving hit hard",alcohol
+s18,happy hour after work,alcohol
+s19,"at the bar, always smoked with a drink",alcohol
+s20,had wine with dinner and wanted one after,alcohol
+s21,"tailgate, drinking since noon",alcohol
+s22,"few shots at a friend's place",alcohol
+s23,"bourbon night with my dad",alcohol
+s24,"karaoke bar, drinks flowing",alcohol
+s25,"nothing to do, just scrolling",boredom
+s26,waiting at the airport gate for 3 hours,boredom
+s27,"sunday afternoon, house is empty",boredom
+s28,long shift with no customers,boredom
+s29,stuck in a boring lecture,boredom
+s30,rainy day and I can't go anywhere,boredom
+s31,"waiting for the laundry to finish",boredom
+s32,"restless, couldn't sit still",boredom
+s33,just finished lunch and that's when I always had one,after_meals
+s34,big dinner and coffee after,after_meals
+s35,"after breakfast, habit kicks in",after_meals
+s36,"ate a burrito, wanted to step outside after",after_meals
+s37,thanksgiving dinner was over and everyone was full,after_meals
+s38,post-lunch walk used to be my smoke,after_meals
+s39,"finished eating, felt the itch",after_meals
+s40,dessert done and reached for my pocket,after_meals
+s41,saw a cigarette ad on a billboard,other
+s42,woke up craving out of nowhere,other
+s43,driving past the gas station I used to buy from,other
+s44,smelled smoke walking by a building,other
+s45,"just a random craving, no idea why",other
+s46,found an old lighter in my jacket,other
+s47,watching a movie where everyone smokes,other
+s48,"first thing in the morning, before anything",other
+s49,"stressed about work and then my friends lit up",social
+s50,"drinking at a party with smokers around",alcohol
+s51,"bored at home after dinner",after_meals
+s52,"argument with my partner then sat alone with nothing to do",stress
+s53,coworkers invited me on their break,social
+s54,"got bad news, then poured a drink",stress
+s55,"lazy evening, tv on, nothing going on",boredom
+s56,"pizza and beer night",alcohol
+s57,celebrating a promotion with the team,social
+s58,"exam in an hour, can't focus",stress
+s59,"long drive, nothing but highway",boredom
+s60,"coffee and a muffin, the old routine",after_meals

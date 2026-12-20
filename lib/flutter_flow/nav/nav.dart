@@ -114,39 +114,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => OnboardingWidget(),
         ),
         FFRoute(
-          name: 'createBudgetBegin',
-          path: '/createBudgetBegin',
-          builder: (context, params) => CreateBudgetBeginWidget(),
-        ),
-        FFRoute(
-          name: 'MY_Card',
-          path: '/mYCard',
-          builder: (context, params) => MYCardWidget(),
-        ),
-        FFRoute(
           name: 'MY_Budgets',
           path: '/mYBudgets',
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'MY_Budgets')
               : MYBudgetsWidget(),
-        ),
-        FFRoute(
-          name: 'paymentDetails',
-          path: '/paymentDetails',
-          builder: (context, params) => PaymentDetailsWidget(
-            transactionDetails: params.getParam(
-              'transactionDetails',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['transactions'],
-            ),
-            userSpent: params.getParam(
-              'userSpent',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['users'],
-            ),
-          ),
         ),
         FFRoute(
           name: 'MY_profilePage',
@@ -163,41 +135,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
                 ),
         ),
         FFRoute(
-          name: 'transferComplete',
-          path: '/transferComplete',
-          builder: (context, params) => TransferCompleteWidget(),
-        ),
-        FFRoute(
-          name: 'transferFunds',
-          path: '/transferFunds',
-          builder: (context, params) => TransferFundsWidget(),
-        ),
-        FFRoute(
-          name: 'requestFunds',
-          path: '/requestFunds',
-          builder: (context, params) => RequestFundsWidget(),
-        ),
-        FFRoute(
           name: 'createBudget',
           path: '/createBudget',
           builder: (context, params) => CreateBudgetWidget(),
-        ),
-        FFRoute(
-          name: 'transaction_ADD',
-          path: '/transactionADD',
-          builder: (context, params) => TransactionADDWidget(),
-        ),
-        FFRoute(
-          name: 'transaction_EDIT',
-          path: '/transactionEDIT',
-          builder: (context, params) => TransactionEDITWidget(
-            transactionDetails: params.getParam(
-              'transactionDetails',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['transactions'],
-            ),
-          ),
         ),
         FFRoute(
           name: 'editProfile',
@@ -220,43 +160,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'notificationsSettings',
           path: '/notificationsSettings',
           builder: (context, params) => NotificationsSettingsWidget(),
-        ),
-        FFRoute(
-          name: 'tutorial_PROFILE',
-          path: '/tutorialPROFILE',
-          builder: (context, params) => TutorialPROFILEWidget(),
-        ),
-        FFRoute(
-          name: 'homePage',
-          path: '/homePage',
-          builder: (context, params) => HomePageWidget(),
-        ),
-        FFRoute(
-          name: 'homePage_alt',
-          path: '/homePageAlt',
-          builder: (context, params) => HomePageAltWidget(),
-        ),
-        FFRoute(
-          name: 'homePage_alt_1',
-          path: '/homePageAlt1',
-          builder: (context, params) => HomePageAlt1Widget(),
-        ),
-        FFRoute(
-          name: 'budget_DELETE',
-          path: '/budgetDELETE',
-          builder: (context, params) => BudgetDELETEWidget(
-            budgetList: params.getParam(
-              'budgetList',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['budgets'],
-            ),
-          ),
-        ),
-        FFRoute(
-          name: 'profilepage',
-          path: '/profilepage',
-          builder: (context, params) => ProfilepageWidget(),
         ),
         FFRoute(
           name: 'AiChat',
@@ -288,6 +191,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'rehab',
           path: '/rehab',
           builder: (context, params) => RehabWidget(),
+        ),
+        FFRoute(
+          name: 'CheckIn',
+          path: '/checkIn',
+          requireAuth: true,
+          builder: (context, params) => CheckInWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

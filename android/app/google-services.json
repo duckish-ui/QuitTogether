@@ -1,43 +1,26 @@
 {
   "project_info": {
-    "project_number": "1059128156584",
-    "project_id": "pplp-puhmlr",
-    "storage_bucket": "pplp-puhmlr.appspot.com"
+    "project_number": "848221555540",
+    "project_id": "quittogether-7fa71",
+    "storage_bucket": "quittogether-7fa71.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1059128156584:android:41b9b1debf502c3f527d9d",
+        "mobilesdk_app_id": "1:848221555540:android:432054a5dfdc50847796c1",
         "android_client_info": {
-          "package_name": "com.flutterflow.finwallet"
+          "package_name": "com.quittogether.app"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "1059128156584-aag9u45g872hip92c2l1unpdee261c57.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBKtLJlHzgB_ZcqXUAVWax6m_TI8DLhkOs"
+          "current_key": "AIzaSyDugy2J56_9yEmyQkI-5tbRfN2OkL5q2O0"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "1059128156584-aag9u45g872hip92c2l1unpdee261c57.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "1059128156584-tlifd9ru797650ofcotmhcus88mgtubs.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.flutterflow.finwallet"
-              }
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

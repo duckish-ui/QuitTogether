@@ -66,6 +66,21 @@ class UsersRecord extends FirestoreRecord {
   String get userTitle => _userTitle ?? '';
   bool hasUserTitle() => _userTitle != null;
 
+  // "ml_consent" field.
+  bool? _mlConsent;
+  bool get mlConsent => _mlConsent ?? false;
+  bool hasMlConsent() => _mlConsent != null;
+
+  // "ml_consent_at" field.
+  DateTime? _mlConsentAt;
+  DateTime? get mlConsentAt => _mlConsentAt;
+  bool hasMlConsentAt() => _mlConsentAt != null;
+
+  // "quit_date" field.
+  DateTime? _quitDate;
+  DateTime? get quitDate => _quitDate;
+  bool hasQuitDate() => _quitDate != null;
+
   void _initializeFields() {
     _displayName = snapshotData['display_name'] as String?;
     _email = snapshotData['email'] as String?;
@@ -77,6 +92,9 @@ class UsersRecord extends FirestoreRecord {
     _photoUrl = snapshotData['photo_url'] as String?;
     _createdTime = snapshotData['created_time'] as DateTime?;
     _userTitle = snapshotData['userTitle'] as String?;
+    _mlConsent = snapshotData['ml_consent'] as bool?;
+    _mlConsentAt = snapshotData['ml_consent_at'] as DateTime?;
+    _quitDate = snapshotData['quit_date'] as DateTime?;
   }
 
   static CollectionReference get collection =>
@@ -123,6 +141,9 @@ Map<String, dynamic> createUsersRecordData({
   String? photoUrl,
   DateTime? createdTime,
   String? userTitle,
+  bool? mlConsent,
+  DateTime? mlConsentAt,
+  DateTime? quitDate,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -136,6 +157,9 @@ Map<String, dynamic> createUsersRecordData({
       'photo_url': photoUrl,
       'created_time': createdTime,
       'userTitle': userTitle,
+      'ml_consent': mlConsent,
+      'ml_consent_at': mlConsentAt,
+      'quit_date': quitDate,
     }.withoutNulls,
   );
 
@@ -156,7 +180,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e1?.phoneNumber == e2?.phoneNumber &&
         e1?.photoUrl == e2?.photoUrl &&
         e1?.createdTime == e2?.createdTime &&
-        e1?.userTitle == e2?.userTitle;
+        e1?.userTitle == e2?.userTitle &&
+        e1?.mlConsent == e2?.mlConsent &&
+        e1?.mlConsentAt == e2?.mlConsentAt &&
+        e1?.quitDate == e2?.quitDate;
   }
 
   @override
@@ -170,7 +197,10 @@ class UsersRecordDocumentEquality implements Equality<UsersRecord> {
         e?.phoneNumber,
         e?.photoUrl,
         e?.createdTime,
-        e?.userTitle
+        e?.userTitle,
+        e?.mlConsent,
+        e?.mlConsentAt,
+        e?.quitDate
       ]);
 
   @override

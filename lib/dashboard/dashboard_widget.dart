@@ -12,6 +12,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '/ml/risk_nudge.dart';
 import 'dashboard_model.dart';
 export 'dashboard_model.dart';
 
@@ -108,6 +109,13 @@ class _DashboardWidgetState extends State<DashboardWidget>
           !anim.applyInitialState),
       this,
     );
+
+    // Score a synthetic "daily" check-in for now and nudge if risk is high.
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        maybeShowRiskNudge(context);
+      }
+    });
   }
 
   @override
@@ -549,6 +557,71 @@ class _DashboardWidgetState extends State<DashboardWidget>
                           ),
                         ),
                       ],
+                    ),
+                  ),
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 16.0),
+                    child: Semantics(
+                      button: true,
+                      label: 'Log a craving or check in',
+                      excludeSemantics: true,
+                      child: Material(
+                        color: FlutterFlowTheme.of(context).primary,
+                        borderRadius: BorderRadius.circular(16.0),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(16.0),
+                          onTap: () async {
+                            context.pushNamed('CheckIn');
+                          },
+                          child: Padding(
+                            padding: EdgeInsets.all(16.0),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.local_fire_department_outlined,
+                                  color: Colors.white,
+                                  size: 28.0,
+                                ),
+                                SizedBox(width: 12.0),
+                                Expanded(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Log a craving',
+                                        style: FlutterFlowTheme.of(context)
+                                            .titleMedium
+                                            .override(
+                                              fontFamily: 'Lexend',
+                                              color: Colors.white,
+                                              letterSpacing: 0.0,
+                                            ),
+                                      ),
+                                      Text(
+                                        'Or a slip, or just how you feel today',
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodySmall
+                                            .override(
+                                              fontFamily: 'Lexend',
+                                              color: Colors.white,
+                                              letterSpacing: 0.0,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.chevron_right_rounded,
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                   Padding(

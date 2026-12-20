@@ -1,0 +1,72 @@
+name: quitbot-eval
+
+on:
+  push:
+    paths:
+      - "ml/**"
+      - "assets/quitbot/**"
+      - "lib/quitbot/**"
+      - ".github/workflows/quitbot-eval.yml"
+  pull_request:
+    paths:
+      - "ml/**"
+      - "assets/quitbot/**"
+      - "lib/quitbot/**"
+      - ".github/workflows/quitbot-eval.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # ml/requirements.txt minus tensorflow-cpu and firebase-admin (not needed here).
+      - name: Install dependencies
+        run: pip install pandas numpy scikit-learn google-genai pytest
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      - name: Offline eval (crisis routing, label sanity; no API key needed)
+        run: python quitbot/evals/run_eval.py --offline
+
+      - name: Check for Gemini key
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+
+      # The index is normally committed; build a throwaway one if it isn't yet.
+      - name: Build kb_index.json if missing
+        if: steps.key.outputs.present == 'true' && hashFiles('assets/quitbot/kb_index.json') == ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python quitbot/build_index.py
+
+      # Forks and repos without the secret skip this. Free-tier keys: --sleep keeps under ~10 RPM.
+      - name: Full eval (grounded vs ungrounded answers)
+        if: steps.key.outputs.present == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python quitbot/evals/run_eval.py --full --sleep 7
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quitbot-eval
+          path: ml/runs/quitbot/
+          if-no-files-found: ignore

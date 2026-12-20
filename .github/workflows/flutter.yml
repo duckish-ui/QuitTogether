@@ -1,0 +1,40 @@
+name: Flutter
+
+on:
+  push:
+    branches: [flutterflow]
+  pull_request:
+    paths: ["lib/**", "test/**", "assets/**", "pubspec.yaml", ".github/workflows/flutter.yml"]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          # The FlutterFlow export pins package versions from late 2024.
+          flutter-version: "3.24.5"
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      # Fail on compile errors only; the generated FlutterFlow code has many lint infos.
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      # test/widget_test.dart needs a live Firebase app, so run the ML tests only.
+      - run: flutter test test/ml
+
+  ml-python:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Includes test_parity_fixture.py, which pins features.py to the same
+      # fixture the Dart test reads.
+      - run: python -m pytest -q

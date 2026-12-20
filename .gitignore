@@ -1,0 +1,23 @@
+# Flutter / Dart build output
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+
+# IDEs and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets: never commit service-account keys or .env files
+*.env
+.env*
+service-account*.json
+
+# Local API keys for flutter run --dart-define-from-file=secrets.json (never commit)
+secrets.json
