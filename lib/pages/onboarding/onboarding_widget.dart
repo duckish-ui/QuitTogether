@@ -124,7 +124,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             child: Text(
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                'i8hl2uua' /* Create Budgets */,
+                                                'i8hl2uua' /* Set Quit Goals */,
                                               ),
                                               textAlign: TextAlign.center,
                                               style:
@@ -149,7 +149,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             child: Text(
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                'hxtwax0y' /* Create budgets that you can ti... */,
+                                                'hxtwax0y' /* Set short- and long-term goals... */,
                                               ),
                                               textAlign: TextAlign.center,
                                               style:
@@ -203,7 +203,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             child: Text(
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                'mjy3ljln' /* Keep Track of Spending */,
+                                                'mjy3ljln' /* Check In Daily */,
                                               ),
                                               textAlign: TextAlign.center,
                                               style:
@@ -228,7 +228,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             child: Text(
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                'uf9k1spp' /* Easily add transactions and as... */,
+                                                'uf9k1spp' /* Log cravings, mood and trigger... */,
                                               ),
                                               textAlign: TextAlign.center,
                                               style:
@@ -282,7 +282,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             child: Text(
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                '9c4outzf' /* Budget Analysis */,
+                                                '9c4outzf' /* Get Support */,
                                               ),
                                               textAlign: TextAlign.center,
                                               style:
@@ -307,7 +307,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                                             child: Text(
                                               FFLocalizations.of(context)
                                                   .getText(
-                                                'q30ina4f' /* Know where your budgets are an... */,
+                                                'q30ina4f' /* Talk to QuitBot when a craving... */,
                                               ),
                                               textAlign: TextAlign.center,
                                               style:
@@ -378,7 +378,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                     child: FFButtonWidget(
                       onPressed: () async {
                         context.pushNamed(
-                          'createBudgetBegin',
+                          'createBudget',
                           extra: <String, dynamic>{
                             kTransitionInfoKey: TransitionInfo(
                               hasTransition: true,
@@ -389,7 +389,7 @@ class _OnboardingWidgetState extends State<OnboardingWidget> {
                         );
                       },
                       text: FFLocalizations.of(context).getText(
-                        'ypt7b97g' /* Create Your Budget */,
+                        'ypt7b97g' /* Create Your First Goal */,
                       ),
                       options: FFButtonOptions(
                         width: 200.0,

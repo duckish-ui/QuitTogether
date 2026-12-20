@@ -7,31 +7,15 @@ export '/pages/complete_profile/complete_profile_widget.dart'
 export '/pages/forgot_password/forgot_password_widget.dart'
     show ForgotPasswordWidget;
 export '/pages/onboarding/onboarding_widget.dart' show OnboardingWidget;
-export '/pages/create_budget_begin/create_budget_begin_widget.dart'
-    show CreateBudgetBeginWidget;
 export '/pages/m_y_budgets/m_y_budgets_widget.dart' show MYBudgetsWidget;
 export '/pages/m_y_profile_page/m_y_profile_page_widget.dart'
     show MYProfilePageWidget;
-export '/pages/transfer_complete/transfer_complete_widget.dart'
-    show TransferCompleteWidget;
-export '/pages/transfer_funds/transfer_funds_widget.dart'
-    show TransferFundsWidget;
-export '/pages/request_funds/request_funds_widget.dart' show RequestFundsWidget;
 export '/pages/create_budget/create_budget_widget.dart' show CreateBudgetWidget;
-export '/pages/transaction_a_d_d/transaction_a_d_d_widget.dart'
-    show TransactionADDWidget;
-export '/pages/transaction_e_d_i_t/transaction_e_d_i_t_widget.dart'
-    show TransactionEDITWidget;
 export '/pages/edit_profile/edit_profile_widget.dart' show EditProfileWidget;
 export '/pages/change_password/change_password_widget.dart'
     show ChangePasswordWidget;
 export '/pages/notifications_settings/notifications_settings_widget.dart'
     show NotificationsSettingsWidget;
-export '/pages/home_page/home_page_widget.dart' show HomePageWidget;
-export '/pages/home_page_alt/home_page_alt_widget.dart' show HomePageAltWidget;
-export '/pages/home_page_alt_1/home_page_alt1_widget.dart'
-    show HomePageAlt1Widget;
-export '/pages/profilepage/profilepage_widget.dart' show ProfilepageWidget;
 export '/ai_chat/ai_chat_widget.dart' show AiChatWidget;
 export '/ai_chatbot/ai_chatbot_widget.dart' show AiChatbotWidget;
 export '/dashboard/dashboard_widget.dart' show DashboardWidget;

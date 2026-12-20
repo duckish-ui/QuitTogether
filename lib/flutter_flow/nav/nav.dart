@@ -114,11 +114,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => OnboardingWidget(),
         ),
         FFRoute(
-          name: 'createBudgetBegin',
-          path: '/createBudgetBegin',
-          builder: (context, params) => CreateBudgetBeginWidget(),
-        ),
-        FFRoute(
           name: 'MY_Budgets',
           path: '/mYBudgets',
           builder: (context, params) => params.isEmpty
@@ -140,41 +135,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
                 ),
         ),
         FFRoute(
-          name: 'transferComplete',
-          path: '/transferComplete',
-          builder: (context, params) => TransferCompleteWidget(),
-        ),
-        FFRoute(
-          name: 'transferFunds',
-          path: '/transferFunds',
-          builder: (context, params) => TransferFundsWidget(),
-        ),
-        FFRoute(
-          name: 'requestFunds',
-          path: '/requestFunds',
-          builder: (context, params) => RequestFundsWidget(),
-        ),
-        FFRoute(
           name: 'createBudget',
           path: '/createBudget',
           builder: (context, params) => CreateBudgetWidget(),
-        ),
-        FFRoute(
-          name: 'transaction_ADD',
-          path: '/transactionADD',
-          builder: (context, params) => TransactionADDWidget(),
-        ),
-        FFRoute(
-          name: 'transaction_EDIT',
-          path: '/transactionEDIT',
-          builder: (context, params) => TransactionEDITWidget(
-            transactionDetails: params.getParam(
-              'transactionDetails',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['transactions'],
-            ),
-          ),
         ),
         FFRoute(
           name: 'editProfile',
@@ -197,26 +160,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'notificationsSettings',
           path: '/notificationsSettings',
           builder: (context, params) => NotificationsSettingsWidget(),
-        ),
-        FFRoute(
-          name: 'homePage',
-          path: '/homePage',
-          builder: (context, params) => HomePageWidget(),
-        ),
-        FFRoute(
-          name: 'homePage_alt',
-          path: '/homePageAlt',
-          builder: (context, params) => HomePageAltWidget(),
-        ),
-        FFRoute(
-          name: 'homePage_alt_1',
-          path: '/homePageAlt1',
-          builder: (context, params) => HomePageAlt1Widget(),
-        ),
-        FFRoute(
-          name: 'profilepage',
-          path: '/profilepage',
-          builder: (context, params) => ProfilepageWidget(),
         ),
         FFRoute(
           name: 'AiChat',

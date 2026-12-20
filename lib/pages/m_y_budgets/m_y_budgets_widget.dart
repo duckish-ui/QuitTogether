@@ -181,7 +181,32 @@ class _MYBudgetsWidgetState extends State<MYBudgetsWidget>
                                 hoverColor: Colors.transparent,
                                 highlightColor: Colors.transparent,
                                 onTap: () async {
-                                  context.pushNamed('budget_DELETE');
+                                  // The template sent this tap to a deleted
+                                  // 'budget_DELETE' page; confirm and delete
+                                  // the goal here instead.
+                                  final confirmed = await showDialog<bool>(
+                                    context: context,
+                                    builder: (dialogContext) => AlertDialog(
+                                      title: Text('Delete this goal?'),
+                                      content: Text(
+                                          '"${listViewBudgetsRecord.budetName}" will be removed.'),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () => Navigator.pop(
+                                              dialogContext, false),
+                                          child: Text('Cancel'),
+                                        ),
+                                        TextButton(
+                                          onPressed: () => Navigator.pop(
+                                              dialogContext, true),
+                                          child: Text('Delete'),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                  if (confirmed != true) return;
+                                  await listViewBudgetsRecord.reference
+                                      .delete();
                                 },
                                 child: Container(
                                   width: 100.0,
