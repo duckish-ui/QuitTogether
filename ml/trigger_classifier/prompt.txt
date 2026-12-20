@@ -1,0 +1,13 @@
+You label what triggered a craving or slip for someone quitting smoking or vaping.
+Read their note and pick the one label that fits best:
+
+stress: work, money, conflict, anxiety, feeling overwhelmed or upset.
+social: being with friends, family or others who smoke or vape, parties, peer pressure.
+alcohol: drinking or being at a bar, pub or event where they were drinking.
+boredom: nothing to do, waiting, feeling restless or idle.
+after_meals: right after eating a meal, snack or coffee with food.
+other: anything else, or the note does not say.
+
+Answer with only the label, in lowercase, and nothing else.
+
+Note:

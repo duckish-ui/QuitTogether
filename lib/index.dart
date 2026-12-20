@@ -44,3 +44,4 @@ export '/ai_chatbot/ai_chatbot_widget.dart' show AiChatbotWidget;
 export '/dashboard/dashboard_widget.dart' show DashboardWidget;
 export '/zipcodefinder/zipcodefinder_widget.dart' show ZipcodefinderWidget;
 export '/rehab/rehab_widget.dart' show RehabWidget;
+export '/check_in/check_in_widget.dart' show CheckInWidget;

@@ -3,6 +3,7 @@ import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/ml/ml_consent.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -223,6 +224,45 @@ class _NotificationsSettingsWidgetState
                       FFLocalizations.of(context).getText(
                         '3k8cuv0d' /* Allow us to track your locatio... */,
                       ),
+                      style: FlutterFlowTheme.of(context).bodySmall.override(
+                            fontFamily: 'Lexend',
+                            letterSpacing: 0.0,
+                          ),
+                    ),
+                    tileColor: FlutterFlowTheme.of(context).secondaryBackground,
+                    activeColor: FlutterFlowTheme.of(context).tertiary,
+                    activeTrackColor: FlutterFlowTheme.of(context).primary,
+                    dense: false,
+                    controlAffinity: ListTileControlAffinity.trailing,
+                    contentPadding:
+                        EdgeInsetsDirectional.fromSTEB(24.0, 12.0, 24.0, 12.0),
+                  ),
+                ),
+                Material(
+                  color: Colors.transparent,
+                  child: SwitchListTile.adaptive(
+                    value: columnUsersRecord.mlConsent,
+                    onChanged: (newValue) async {
+                      try {
+                        await setMlConsent(newValue);
+                      } catch (_) {
+                        showSnackbar(
+                          context,
+                          'Could not save your choice. Please try again.',
+                        );
+                      }
+                    },
+                    title: Text(
+                      'Help improve craving alerts',
+                      style:
+                          FlutterFlowTheme.of(context).headlineSmall.override(
+                                fontFamily: 'Lexend',
+                                letterSpacing: 0.0,
+                              ),
+                    ),
+                    subtitle: Text(
+                      'Share de-identified check-ins (no name, email or '
+                      'notes) to improve craving alerts.',
                       style: FlutterFlowTheme.of(context).bodySmall.override(
                             fontFamily: 'Lexend',
                             letterSpacing: 0.0,

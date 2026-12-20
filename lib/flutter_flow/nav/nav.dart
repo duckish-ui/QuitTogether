@@ -288,6 +288,12 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: 'rehab',
           path: '/rehab',
           builder: (context, params) => RehabWidget(),
+        ),
+        FFRoute(
+          name: 'CheckIn',
+          path: '/checkIn',
+          requireAuth: true,
+          builder: (context, params) => CheckInWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

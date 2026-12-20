@@ -8,6 +8,13 @@ service cloud.firestore {
       allow delete: if request.auth.uid == document;
     }
 
+    match /users/{uid}/check_ins/{id} {
+      allow create: if request.auth.uid == uid;
+      allow read: if request.auth.uid == uid;
+      allow write: if request.auth.uid == uid;
+      allow delete: if request.auth.uid == uid;
+    }
+
     match /appointments/{document} {
       allow create: if true;
       allow read: if true;

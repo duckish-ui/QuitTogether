@@ -104,6 +104,7 @@ dependencies:
   sqflite: 2.3.3+1
   sqflite_common: 2.5.4+3
   stream_transform: 2.1.0
+  tflite_flutter: ^0.11.0
   timeago: 3.6.1
   url_launcher: 6.3.0
   url_launcher_android: 6.3.10
@@ -166,6 +167,9 @@ flutter:
     - assets/rive_animations/
     - assets/pdfs/
     - assets/jsons/
+    # On-device craving-risk model. The directory is declared (not the two
+    # files) so the app still builds before risk_model.tflite is trained.
+    - assets/ml/
 
 
 
