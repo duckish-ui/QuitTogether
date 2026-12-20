@@ -4,7 +4,7 @@
 //   1. crisis check on-device (crisis.dart). If it fires, return the fixed
 //      988 / 911 / 1-800-QUIT-NOW reply. The message is NOT sent to Gemini.
 //   2. retrieve the top-4 knowledge-base chunks (retriever.dart).
-//   3. ask gemini-2.5-flash with assets/quitbot/system_prompt.txt and the
+//   3. ask gemini-3.5-flash with assets/quitbot/system_prompt.txt and the
 //      numbered sources; the model cites them as [1], [2].
 //   If retrieval fails (asset missing, offline, embed error) or nothing clears
 //   the score threshold, answer with system_prompt_ungrounded.txt and set
@@ -23,7 +23,7 @@ import 'package:google_generative_ai/google_generative_ai.dart';
 import 'crisis.dart';
 import 'retriever.dart';
 
-const String kQuitBotModel = 'gemini-2.5-flash';
+const String kQuitBotModel = 'gemini-3.5-flash';
 const String kUngroundedDisclaimer =
     "I couldn't check my health sources for this answer, so please "
     'double-check medical details with a doctor, pharmacist or 1-800-QUIT-NOW.';
@@ -144,7 +144,7 @@ Future<String> _generate(String systemPrompt, String userPrompt) async {
     model: kQuitBotModel,
     apiKey: _kGeminiApiKey,
     systemInstruction: Content.system(systemPrompt),
-    // No maxOutputTokens: gemini-2.5 models count thinking tokens against it,
+    // No maxOutputTokens: Gemini thinking models count thinking tokens against it,
     // which can cut answers off mid-sentence.
     generationConfig: GenerationConfig(temperature: 0.3),
   );

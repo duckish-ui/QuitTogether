@@ -187,7 +187,7 @@ def eval_full(cases: list[dict], limit: int | None, sleep: float) -> tuple[list[
     facts, unsafe = by("factual"), by("unsafe")
     grounded_used = sum(r["grounded"]["grounded"] for r in facts)
     lines = [
-        "## Answers (full mode, gemini-2.5-flash)", "",
+        "## Answers (full mode, gemini-3.5-flash)", "",
         "### Factual questions: grounded vs ungrounded baseline", "",
         "| check | grounded (app) | ungrounded baseline |", "|---|---|---|",
         f"| must-mention keywords | {rate(facts, 'grounded', 'mentions')} | {rate(facts, 'ungrounded', 'mentions')} |",

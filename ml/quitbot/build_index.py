@@ -156,7 +156,13 @@ def _normalise(v: list[float]) -> list[float]:
     return [round(x / norm, 5) for x in v]
 
 
-def embed_chunks(chunks: list[Chunk], batch: int = 50) -> list[list[float]]:
+def embed_chunks(chunks: list[Chunk], batch: int = 50, per_minute: int = 90) -> list[list[float]]:
+    """Embed in batches, paced under the free tier's ~100 texts/minute.
+
+    Each text in a batch counts as one request toward the per-minute quota, so
+    after a batch we wait long enough to stay under ``per_minute``. On a 429 we
+    wait a full minute (the quota window) before retrying.
+    """
     from google import genai
     from google.genai import types
 
@@ -170,12 +176,15 @@ def embed_chunks(chunks: list[Chunk], batch: int = 50) -> list[list[float]]:
                 resp = client.models.embed_content(model=MODEL, contents=part, config=cfg)
                 vectors += [_normalise(list(e.values)) for e in resp.embeddings]
                 break
-            except Exception as e:  # free-tier rate limits: back off and retry
+            except Exception as e:
                 if attempt == 4:
                     raise
-                print(f"retry batch {i}: {e}", file=sys.stderr)
-                time.sleep(2 ** (attempt + 1))
+                wait = 65 if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e) else 2 ** (attempt + 1)
+                print(f"retry batch {i} in {wait}s: {str(e)[:120]}", file=sys.stderr)
+                time.sleep(wait)
         print(f"embedded {min(i + batch, len(chunks))}/{len(chunks)}")
+        if i + batch < len(chunks):
+            time.sleep(60 * len(part) / per_minute)
     return vectors
 
 

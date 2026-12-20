@@ -7,7 +7,7 @@ import 'risk_features.dart' show kTriggerLabels;
 // Same key as lib/backend/gemini/gemini.dart:
 // flutter run --dart-define=GEMINI_API_KEY=your_key
 const _kGeminiApiKey = String.fromEnvironment('GEMINI_API_KEY');
-const _kTriggerModel = 'gemini-2.5-flash';
+const _kTriggerModel = 'gemini-3.5-flash-lite';
 
 /// Keep identical to ml/trigger_classifier/prompt.txt (the note is appended).
 const kTriggerClassifierPrompt = '''
@@ -61,7 +61,7 @@ Future<String?> classifyCheckInTrigger({
     final model = GenerativeModel(
       model: _kTriggerModel,
       apiKey: _kGeminiApiKey,
-      // No maxOutputTokens: 2.5 models count thinking tokens against it.
+      // No maxOutputTokens: Gemini thinking models count thinking tokens against it.
       generationConfig: GenerationConfig(temperature: 0),
     );
     final response = await model

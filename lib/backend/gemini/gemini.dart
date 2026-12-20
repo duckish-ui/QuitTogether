@@ -13,7 +13,7 @@ Future<String?> geminiGenerateText(
   String prompt,
 ) async {
   final model =
-      GenerativeModel(model: 'gemini-1.5-pro', apiKey: _kGeminiApiKey);
+      GenerativeModel(model: 'gemini-3.5-flash', apiKey: _kGeminiApiKey);
   final content = [Content.text(prompt)];
 
   try {
@@ -33,7 +33,7 @@ Future<String?> geminiCountTokens(
   String prompt,
 ) async {
   final model =
-      GenerativeModel(model: 'gemini-1.5-pro', apiKey: _kGeminiApiKey);
+      GenerativeModel(model: 'gemini-3.5-flash', apiKey: _kGeminiApiKey);
   final content = [Content.text(prompt)];
 
   try {
@@ -70,7 +70,7 @@ Future<String?> geminiTextFromImage(
   );
 
   final model =
-      GenerativeModel(model: 'gemini-1.5-flash', apiKey: _kGeminiApiKey);
+      GenerativeModel(model: 'gemini-3.5-flash', apiKey: _kGeminiApiKey);
   final imageBytes = uploadImageBytes != null
       ? uploadImageBytes.bytes
       : await loadImageBytesFromUrl(imageNetworkUrl!);

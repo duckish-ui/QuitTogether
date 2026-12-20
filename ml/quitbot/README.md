@@ -4,7 +4,7 @@ QuitBot used to be a bare Gemini prompt. Now it:
 
 1. runs an on-device **crisis check** first. If the message matches, the app shows a fixed reply (988 / 911 / Poison Control / 1-800-QUIT-NOW) and **sends nothing to the LLM**;
 2. **retrieves** the 4 most relevant passages from a small knowledge base built from public-domain U.S. federal pages (smokefree.gov and cancer.gov);
-3. asks `gemini-2.5-flash` to answer **only from those passages** for health and medication facts, citing them as [1], [2]. It also says when it doesn't know, never gives doses, and points to a doctor or pharmacist for medications;
+3. asks `gemini-3.5-flash` to answer **only from those passages** for health and medication facts, citing them as [1], [2]. It also says when it doesn't know, never gives doses, and points to a doctor or pharmacist for medications;
 4. falls back to an ungrounded answer, flagged `showDisclaimer`, if retrieval is unavailable (no asset, offline, or no passage scores high enough).
 
 ```

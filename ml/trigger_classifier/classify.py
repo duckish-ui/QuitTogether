@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from qt_ml import TRIGGERS  # noqa: E402
 
 PROMPT = (Path(__file__).parent / "prompt.txt").read_text(encoding="utf-8")
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"  # same model as lib/ml/trigger_classifier.dart
 
 
 def parse_label(text: str | None) -> str:
@@ -42,7 +42,7 @@ def predict(notes: pd.DataFrame) -> pd.DataFrame:
     from google.genai import types
 
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    cfg = types.GenerateContentConfig(temperature=0, max_output_tokens=10)
+    cfg = types.GenerateContentConfig(temperature=0)  # no output cap: thinking tokens count against it
     out = []
     for r in notes.itertuples():
         for attempt in range(4):

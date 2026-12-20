@@ -18,3 +18,6 @@ Thumbs.db
 *.env
 .env*
 service-account*.json
+
+# Local API keys for flutter run --dart-define-from-file=secrets.json (never commit)
+secrets.json

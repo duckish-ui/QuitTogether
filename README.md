@@ -65,10 +65,11 @@ Details: [`ml/README.md`](ml/README.md) ·
 Requires the [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel).
 
 ```bash
+cp secrets.example.json secrets.json   # then put your keys in secrets.json
 flutter pub get
-flutter run --dart-define=GEMINI_API_KEY=your_gemini_key --dart-define=RAPIDAPI_KEY=your_rapidapi_key
+flutter run --dart-define-from-file=secrets.json
 ```
 
-The Gemini and RapidAPI keys are passed in at build time, so they never live in the code. Without them the app still runs, but QuitBot and the news feed won't load.
+`secrets.json` is git-ignored, so keys never land in the repo. They are passed in at build time; without them the app still runs, but QuitBot and the news feed won't load. Before a public release, move the app's Gemini calls behind Firebase AI Logic with App Check, because any key compiled into an app can be extracted from it.
 
 To use your own backend, create a Firebase project and replace the config in `lib/backend/firebase/firebase_config.dart`, `android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist`.

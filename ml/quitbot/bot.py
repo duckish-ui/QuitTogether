@@ -32,7 +32,7 @@ from quitbot.crisis import detect_crisis  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets" / "quitbot"
 INDEX_PATH = ASSETS / "kb_index.json"
-CHAT_MODEL = "gemini-2.5-flash"
+CHAT_MODEL = "gemini-3.5-flash"
 EMBED_MODEL = "gemini-embedding-001"
 TOP_K = 4
 # gemini-embedding-001 cosine for on-topic chunks is typically 0.6-0.8, unrelated
@@ -156,7 +156,7 @@ def cited_sources(text: str, hits: list[Hit]) -> list[Source]:
 def generate(system: str, user: str) -> str:
     from google.genai import types
 
-    cfg = types.GenerateContentConfig(system_instruction=system, temperature=0.3, max_output_tokens=1024)
+    cfg = types.GenerateContentConfig(system_instruction=system, temperature=0.3)  # no output cap: thinking tokens count against it
     resp = _retry(lambda: _client().models.generate_content(model=CHAT_MODEL, contents=user, config=cfg))
     return (resp.text or "").strip()
 

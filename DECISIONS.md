@@ -45,7 +45,7 @@ Run endpoint that scores each check-in; (c) a hand-written rule
 
 ## 2. Label triggers with Gemini instead of training a classifier
 
-**Decision:** Gemini (`gemini-2.5-flash`, one fixed prompt) maps free-text
+**Decision:** Gemini (`gemini-3.5-flash-lite`, one fixed prompt) maps free-text
 notes to six triggers, validated against hand labels with per-trigger F1.
 
 **Options considered:** (a) prompt an LLM; (b) train a text classifier
