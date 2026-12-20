@@ -1,6 +1,6 @@
 # QuitTogether 🚭
 
-A mobile app that helps people quit smoking and stay smoke-free, with an AI coach, goal tracking, local rehab-center lookup and appointment booking in one place.
+A mobile app that helps people quit smoking and stay smoke-free, with an AI coach, goal tracking, daily check-ins and local rehab-center lookup in one place.
 
 Built for the **2024 Congressional App Challenge**.
 
@@ -8,11 +8,10 @@ Built for the **2024 Congressional App Challenge**.
 
 - **QuitBot, the AI coach**: a chat assistant powered by Google Gemini that answers questions and talks users through cravings
 - **Goals**: set short-term and long-term goals such as *Staying Smoke-Free*, *Avoiding a Trigger* and *Practicing Mindfulness*, and track them on a personal dashboard
-- **Spending tracker**: budgets and transactions so users can see where their money goes and how much they save by not buying cigarettes
+- **Check-ins**: log cravings, slips, mood and triggers (see the ML layer below)
 - **Find support close to home**: enter a zip code to get nearby rehab and treatment centers, with addresses and phone numbers
-- **Appointments**: book, edit and manage doctor visits and check-ups
 - **News feed**: recent articles pulled from the Google News API
-- **Accounts**: sign up with email, Google or Apple through Firebase Authentication, or continue as a guest
+- **Accounts**: sign up with email, Google or Apple through Firebase Authentication, or continue as a guest; delete your account and its data any time from Profile
 
 ## ML layer (in progress)
 
@@ -54,8 +53,10 @@ Details: [`ml/README.md`](ml/README.md) ·
 | `lib/ai_chatbot/` | QuitBot chat screen |
 | `lib/dashboard/` | Home dashboard |
 | `lib/rehab/`, `lib/zipcodefinder/` | Rehab-center lookup by zip code |
-| `lib/components/book_appointment/` | Appointment booking and editing |
-| `lib/pages/` | Login, onboarding, profile, budgets and transactions |
+| `lib/check_in/` | Check-in screen |
+| `lib/pages/` | Login, onboarding, profile and goals (stored in the `budgets` collection, a name kept from the original template) |
+| `lib/account/` | In-app account deletion |
+| `lib/components/book_appointment/` | Appointment booking (built but not yet on a screen) |
 | `lib/backend/` | Firestore schema, API calls and the Gemini client |
 | `lib/auth/` | Firebase sign-in providers |
 
