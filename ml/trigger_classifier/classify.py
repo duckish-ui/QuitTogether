@@ -58,8 +58,13 @@ def predict(notes: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def labeled_only(df: pd.DataFrame) -> pd.DataFrame:
+    """Rows with a real trigger label (drops blanks and label.py's 'skip')."""
+    return df[df["label"].isin(TRIGGERS)] if "label" in df else df
+
+
 def score(labels: pd.DataFrame, preds: pd.DataFrame) -> str:
-    df = labels.merge(preds, on="note_id")
+    df = labeled_only(labels).merge(preds, on="note_id")
     y, p = df["label"], df["pred"]
     lines = [
         f"n = {len(df)} notes, model {MODEL}",
@@ -85,7 +90,7 @@ def main() -> None:
     a2.add_argument("--preds", type=Path, required=True)
     a = p.parse_args()
     if a.cmd == "predict":
-        preds = predict(pd.read_csv(a.notes))
+        preds = predict(labeled_only(pd.read_csv(a.notes)))
         a.out.parent.mkdir(parents=True, exist_ok=True)
         preds.to_csv(a.out, index=False)
         print(f"wrote {len(preds)} predictions -> {a.out}")

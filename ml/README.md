@@ -37,7 +37,8 @@ python -m venv .venv
 | 0. Count and export (read-only, consented users, de-identified) | `python -m qt_ml.export_firestore --out data/export` | `data/export/{users,events}.csv` (git-ignored) |
 | 1. Train and evaluate | `python -m qt_ml.train --data data/export --run runs/<name>` | `runs/<name>/report.{md,json}` |
 | 2. Export to the app | `python -m qt_ml.export_tflite --run runs/<name> --assets ../assets/ml` | `assets/ml/risk_model.tflite` + `risk_model_meta.json` |
-| Trigger F1 | `python trigger_classifier/classify.py predict ...` then `score ...` | `runs/triggers/trigger_eval.txt` |
+| Trigger test set (real text, before app data exists) | `python trigger_classifier/collect_forum_posts.py`, then `python trigger_classifier/label.py data/labels/forum_notes.csv` (see [labeling guide](trigger_classifier/LABELING_GUIDE.md)) | `data/labels/forum_notes.csv` (git-ignored) |
+| Trigger F1 | `python trigger_classifier/classify.py predict --notes data/labels/forum_notes.csv --out runs/triggers/preds.csv`, then `score --labels data/labels/forum_notes.csv --preds runs/triggers/preds.csv` | `runs/triggers/trigger_eval.txt` |
 | Pipeline smoke test | `python -m qt_ml.synthetic` then train on `data/synthetic` | stamped SYNTHETIC |
 
 ## Design choices (and why)
