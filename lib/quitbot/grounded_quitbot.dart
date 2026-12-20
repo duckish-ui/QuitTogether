@@ -17,6 +17,7 @@
 //   show reply.text; if (reply.sources.isNotEmpty) list title + url;
 //   if (reply.showDisclaimer) show kUngroundedDisclaimer.
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:google_generative_ai/google_generative_ai.dart';
 
@@ -24,6 +25,9 @@ import 'crisis.dart';
 import 'retriever.dart';
 
 const String kQuitBotModel = 'gemini-3.5-flash';
+
+/// Used when [kQuitBotModel] is overloaded or failing.
+const String kQuitBotFallbackModel = 'gemini-3.5-flash-lite';
 const String kUngroundedDisclaimer =
     "I couldn't check my health sources for this answer, so please "
     'double-check medical details with a doctor, pharmacist or 1-800-QUIT-NOW.';
@@ -139,17 +143,38 @@ List<QuitBotSource> citedSources(String text, List<RetrievedChunk> hits) {
   return out;
 }
 
+/// Try the main model briefly, then the lighter one (twice). On the free tier
+/// the main model is sometimes overloaded (503s, or no reply for over a
+/// minute), so a short timeout keeps the user from staring at a spinner.
 Future<String> _generate(String systemPrompt, String userPrompt) async {
-  final model = GenerativeModel(
-    model: kQuitBotModel,
-    apiKey: _kGeminiApiKey,
-    systemInstruction: Content.system(systemPrompt),
-    // No maxOutputTokens: Gemini thinking models count thinking tokens against it,
-    // which can cut answers off mid-sentence.
-    generationConfig: GenerationConfig(temperature: 0.3),
-  );
-  final resp = await model.generateContent([Content.text(userPrompt)]);
-  return (resp.text ?? '').trim();
+  Object? lastError;
+  for (final (modelName, delay, timeout) in [
+    (kQuitBotModel, Duration.zero, const Duration(seconds: 15)),
+    (kQuitBotFallbackModel, Duration.zero, const Duration(seconds: 30)),
+    (kQuitBotFallbackModel, const Duration(seconds: 2), const Duration(seconds: 30)),
+  ]) {
+    await Future<void>.delayed(delay);
+    try {
+      final model = GenerativeModel(
+        model: modelName,
+        apiKey: _kGeminiApiKey,
+        systemInstruction: Content.system(systemPrompt),
+        // No maxOutputTokens: Gemini thinking models count thinking tokens
+        // against it, which can cut answers off mid-sentence.
+        generationConfig: GenerationConfig(temperature: 0.3),
+      );
+      final resp = await model
+          .generateContent([Content.text(userPrompt)])
+          .timeout(timeout);
+      final text = (resp.text ?? '').trim();
+      if (text.isNotEmpty) return text;
+      lastError = StateError('empty response from $modelName');
+    } catch (e) {
+      lastError = e;
+      debugPrint('QuitBot: $modelName failed: $e');
+    }
+  }
+  throw lastError ?? StateError('QuitBot generation failed');
 }
 
 /// Ask QuitBot. Never throws: network failures come back as isError replies.
@@ -171,7 +196,8 @@ Future<QuitBotReply> askQuitBot(
   var hits = <RetrievedChunk>[];
   try {
     hits = await QuitBotRetriever.instance.retrieve(message);
-  } catch (_) {
+  } catch (e) {
+    debugPrint('QuitBot: retrieval failed, answering ungrounded: $e');
     hits = [];
   }
 
@@ -193,7 +219,8 @@ Future<QuitBotReply> askQuitBot(
     final text =
         await _generate(system, buildQuitBotPrompt(message, const [], history));
     return QuitBotReply(text: text, showDisclaimer: true);
-  } catch (_) {
+  } catch (e) {
+    debugPrint('QuitBot: giving up: $e');
     return const QuitBotReply(
       text: "Sorry, I can't connect right now. If you need to talk to someone "
           'about quitting, call 1-800-QUIT-NOW (1-800-784-8669). If you are in '
