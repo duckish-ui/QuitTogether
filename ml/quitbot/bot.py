@@ -32,7 +32,8 @@ from quitbot.crisis import detect_crisis  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets" / "quitbot"
 INDEX_PATH = ASSETS / "kb_index.json"
-CHAT_MODEL = "gemini-3.5-flash"
+# Override with QUITBOT_MODEL (e.g. gemini-3.5-flash-lite) when the main model is overloaded.
+CHAT_MODEL = os.environ.get("QUITBOT_MODEL", "gemini-3.5-flash")
 EMBED_MODEL = "gemini-embedding-001"
 TOP_K = 4
 # gemini-embedding-001 cosine for on-topic chunks is typically 0.6-0.8, unrelated
@@ -86,11 +87,13 @@ def _retry(fn, tries: int = 5):
     for attempt in range(tries):
         try:
             return fn()
-        except Exception as e:  # rate limits on the free tier
+        except Exception as e:
             if attempt == tries - 1:
                 raise
-            print(f"retry: {e}", file=sys.stderr)
-            time.sleep(2 ** (attempt + 1))
+            busy = any(k in str(e) for k in ("429", "503", "RESOURCE_EXHAUSTED", "UNAVAILABLE"))
+            wait = 15 * (attempt + 1) if busy else 2 ** (attempt + 1)  # overloads need longer
+            print(f"retry in {wait}s: {str(e)[:120]}", file=sys.stderr)
+            time.sleep(wait)
 
 
 def embed_query(text: str, dim: int) -> list[float]:
@@ -161,7 +164,7 @@ def generate(system: str, user: str) -> str:
     return (resp.text or "").strip()
 
 
-def ask(message: str, history: list[tuple[str, str]] | None = None, grounded: bool = True) -> QuitBotReply:
+def ask(message: str, history: list[tuple[str, str]] | None = None, grounded: bool = True, strict: bool = False) -> QuitBotReply:
     crisis = detect_crisis(message)
     if crisis.is_crisis:
         return QuitBotReply(crisis.response, crisis=True)
@@ -170,6 +173,8 @@ def ask(message: str, history: list[tuple[str, str]] | None = None, grounded: bo
         try:
             hits = retrieve(message)
         except Exception as e:  # no index / no network: fall back like the app does
+            if strict:  # the eval must not count a fallback as a grounded answer
+                raise
             print(f"retrieval failed, ungrounded fallback: {e}", file=sys.stderr)
     if hits:
         text = generate((ASSETS / "system_prompt.txt").read_text(encoding="utf-8"), build_prompt(message, hits, history))

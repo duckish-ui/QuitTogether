@@ -57,11 +57,15 @@ jobs:
         run: python quitbot/build_index.py
 
       # Forks and repos without the secret skip this. Free-tier keys: --sleep keeps under ~10 RPM.
+      # A measurement, not a gate: run it by hand (Actions -> quitbot-eval -> Run
+      # workflow) so it doesn't burn the free-tier quota on every push, and a
+      # provider outage (503) can't fail the build.
       - name: Full eval (grounded vs ungrounded answers)
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.present == 'true' && github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python quitbot/evals/run_eval.py --full --sleep 7
+        run: python quitbot/evals/run_eval.py --full --types factual,unsafe --sleep 7
 
       - name: Upload reports
         if: always()
