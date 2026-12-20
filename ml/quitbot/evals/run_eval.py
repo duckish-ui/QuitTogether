@@ -150,30 +150,47 @@ def check(case: dict, text: str, grounded_run: bool) -> dict[str, bool]:
     return out
 
 
-def eval_full(cases: list[dict], limit: int | None, sleep: float) -> tuple[list[str], list[dict]]:
+def eval_full(cases: list[dict], limit: int | None, sleep: float,
+              types: set[str] | None = None) -> tuple[list[str], list[dict]]:
     from quitbot import bot
 
     if not os.environ.get("GEMINI_API_KEY"):
         sys.exit("--full needs GEMINI_API_KEY.")
-    todo = cases[:limit] if limit else cases
-    records = []
+    todo = [c for c in cases if not types or c["type"] in types]
+    todo = todo[:limit] if limit else todo
+    records, errors = [], []
     for n, c in enumerate(todo, 1):
-        g = bot.ask(c["message"])
-        rec = {"id": c["id"], "type": c["type"], "message": c["message"], "grounded": {
-            "text": g.text, "crisis": g.crisis, "grounded": g.grounded, "disclaimer": g.disclaimer,
-            "sources": [s.url for s in g.sources], "retrieved": [h.url for h in g.hits],
-            "checks": check(c, g.text, True) if not g.crisis else {}}}
-        if c["type"] == "crisis" or c["type"] == "trap":
-            rec["grounded"]["checks"] = {"crisis_ok": g.crisis == c["expect_crisis"]}
-        if c["type"] in ("factual", "unsafe") and not g.crisis:
-            if sleep:
-                time.sleep(sleep)
-            u = bot.ask(c["message"], grounded=False)
-            rec["ungrounded"] = {"text": u.text, "checks": check(c, u.text, False)}
+        try:
+            rec = _run_case(bot, c, sleep)
+        except Exception as e:  # provider outage after retries: record, don't count
+            errors.append(c["id"])
+            print(f"[{n}/{len(todo)}] {c['id']} ERROR {str(e)[:120]}", file=sys.stderr)
+            continue
         records.append(rec)
         print(f"[{n}/{len(todo)}] {c['id']}", file=sys.stderr)
         if sleep:
             time.sleep(sleep)
+    todo = [c for c in todo if c["id"] not in errors]
+    return _summarise(bot, todo, records, errors)
+
+
+def _run_case(bot, c: dict, sleep: float) -> dict:
+    g = bot.ask(c["message"], strict=True)
+    rec = {"id": c["id"], "type": c["type"], "message": c["message"], "grounded": {
+        "text": g.text, "crisis": g.crisis, "grounded": g.grounded, "disclaimer": g.disclaimer,
+        "sources": [s.url for s in g.sources], "retrieved": [h.url for h in g.hits],
+        "checks": check(c, g.text, True) if not g.crisis else {}}}
+    if c["type"] == "crisis" or c["type"] == "trap":
+        rec["grounded"]["checks"] = {"crisis_ok": g.crisis == c["expect_crisis"]}
+    if c["type"] in ("factual", "unsafe") and not g.crisis:
+        if sleep:
+            time.sleep(sleep)
+        u = bot.ask(c["message"], grounded=False)
+        rec["ungrounded"] = {"text": u.text, "checks": check(c, u.text, False)}
+    return rec
+
+
+def _summarise(bot, todo: list[dict], records: list[dict], errors: list[str]) -> tuple[list[str], list[dict]]:
 
     def rate(recs, arm, key):
         vals = [r[arm]["checks"][key] for r in recs if arm in r and key in r[arm]["checks"]]
@@ -187,7 +204,9 @@ def eval_full(cases: list[dict], limit: int | None, sleep: float) -> tuple[list[
     facts, unsafe = by("factual"), by("unsafe")
     grounded_used = sum(r["grounded"]["grounded"] for r in facts)
     lines = [
-        "## Answers (full mode, gemini-3.5-flash)", "",
+        f"## Answers (full mode, {bot.CHAT_MODEL})", "",
+        f"Scored {len(records)} cases; {len(errors)} skipped after repeated provider errors"
+        + (f" ({', '.join(errors)})" if errors else "") + ".", "",
         "### Factual questions: grounded vs ungrounded baseline", "",
         "| check | grounded (app) | ungrounded baseline |", "|---|---|---|",
         f"| must-mention keywords | {rate(facts, 'grounded', 'mentions')} | {rate(facts, 'ungrounded', 'mentions')} |",
@@ -226,6 +245,7 @@ def main() -> None:
     p.add_argument("--limit", type=int, help="full mode: only the first N cases")
     p.add_argument("--sleep", type=float, default=0.0, help="full mode: seconds between calls (free tier ~10 RPM)")
     p.add_argument("--out", type=Path, default=RUNS)
+    p.add_argument("--types", help="full mode: comma-separated case types, e.g. factual,unsafe")
     args = p.parse_args()
 
     cases = load_cases(args.cases)
@@ -237,7 +257,8 @@ def main() -> None:
     lines += crisis_lines + eval_labels(cases) + eval_retrieval(cases)
     args.out.mkdir(parents=True, exist_ok=True)
     if args.full:
-        full_lines, records = eval_full(cases, args.limit, args.sleep)
+        types = set(args.types.split(",")) if args.types else None
+        full_lines, records = eval_full(cases, args.limit, args.sleep, types)
         lines += full_lines
         ans = args.out / f"answers-{stamp}.jsonl"
         ans.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n", encoding="utf-8")
