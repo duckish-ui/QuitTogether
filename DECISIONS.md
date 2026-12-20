@@ -186,3 +186,39 @@ synthetic data at all; (c) synthetic data for tests only.
 </details>
 
 **Your words:** …
+
+---
+
+## 7. Crisis detection: a rule list on the phone, before the LLM
+
+**Decision:** Every QuitBot message is first checked against a shared list of
+crisis patterns (`assets/quitbot/crisis_terms.json`, read by both Dart and the
+Python eval). A match returns a fixed reply pointing to 988, 911 and Poison
+Control, and the message is never sent to Gemini.
+
+**Options considered:** (a) keyword/regex list; (b) ask Gemini to judge
+safety; (c) a trained on-device classifier; (d) rely on Gemini's own safety
+filters.
+
+> Think first: which failure is worse here, a missed crisis or a false alarm?
+> What happens to option (b) when the network is down? How would you *know*
+> how good the list is?
+
+<details><summary>Notes</summary>
+
+* **Why:** Deterministic, instant, works offline, and the safety path doesn't
+  depend on a model you don't control. Figurative phrases ("I'd die for a
+  cigarette") are excluded narrowly so the bot stays usable.
+* **Cost, measured honestly:** 57/57 recall on the cases the list was tuned
+  on, but only about 30% (4/15 and 5/15) on two rounds of new phrasings
+  written and scored *before* tuning. Indirect phrasing ("everyone would be
+  better off without me") was missed in both rounds. A rule list overfits to
+  the phrasings you thought of. That gap between tuned and held-out numbers
+  is the real result, and a good story about evaluation.
+* **At 10x:** Keep the rules as a fast first layer and add a second one: a
+  small on-device text classifier or a Gemini safety check, with a held-out
+  test set that's never used for tuning, and recall as the metric that must
+  not drop.
+</details>
+
+**Your words:** …

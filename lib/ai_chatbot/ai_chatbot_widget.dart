@@ -1,4 +1,4 @@
-import '/backend/gemini/gemini.dart';
+import '/quitbot/grounded_quitbot.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -174,15 +174,14 @@ class _AiChatbotWidgetState extends State<AiChatbotWidget> {
                               size: 24.0,
                             ),
                             onPressed: () async {
-                              await geminiGenerateText(
-                                context,
-                                _model.textController.text,
-                              ).then((generatedText) {
-                                safeSetState(
-                                    () => _model.response = generatedText);
-                              });
-
-                              safeSetState(() {});
+                              final message = _model.textController.text.trim();
+                              if (message.isEmpty) return;
+                              safeSetState(() => _model.response = '...');
+                              // Crisis check first (never sent to the LLM),
+                              // then answer from vetted sources with citations.
+                              final reply = await askQuitBot(message);
+                              safeSetState(
+                                  () => _model.response = formatQuitBotReply(reply));
                             },
                           ),
                         ].divide(SizedBox(width: 16.0)),
@@ -203,7 +202,8 @@ class _AiChatbotWidgetState extends State<AiChatbotWidget> {
                     alignment: AlignmentDirectional(-1.0, -1.0),
                     child: Padding(
                       padding: EdgeInsets.all(14.0),
-                      child: Text(
+                      child: SingleChildScrollView(
+                        child: SelectableText(
                         valueOrDefault<String>(
                           _model.response,
                           'Hi! My name is QuitBot! How can I help you today?',
@@ -212,6 +212,7 @@ class _AiChatbotWidgetState extends State<AiChatbotWidget> {
                               fontFamily: 'Lexend',
                               letterSpacing: 0.0,
                             ),
+                        ),
                       ),
                     ),
                   ),

@@ -170,6 +170,7 @@ flutter:
     # On-device craving-risk model. The directory is declared (not the two
     # files) so the app still builds before risk_model.tflite is trained.
     - assets/ml/
+    - assets/quitbot/
 
 
 
